@@ -1,27 +1,40 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/ui/PageHeader";
-import { Notice } from "@/components/ui/Notice";
-import { Section } from "@/components/ui/Section";
+import { photos } from "@/data/photos";
+import { galleryCategories } from "@/data/gallery";
+import { getGallery } from "@/services/galleryService";
+import { Container } from "@/components/ui/Container";
+import { PhotoHeader } from "@/components/ui/PhotoHeader";
+import { GalleryBrowser } from "@/components/gallery/GalleryBrowser";
+import { EnquiryCta } from "@/components/home/EnquiryCta";
 
 export const metadata: Metadata = {
   title: "Gallery",
   description:
-    "Mountain scenery, trekking trails, villages, monasteries and culture of the Nepal Himalaya.",
+    "Trails, mountains, villages, monasteries and culture of Mustang and the Annapurna region.",
 };
 
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  const images = await getGallery();
+
   return (
     <>
-      <PageHeader
-        eyebrow="Gallery"
-        title="Moments from the trail"
-        description="Mountains, villages, monasteries and the people met along the way."
+      <PhotoHeader
+        size="md"
+        image={photos.loManthangMonastery}
+        above={<span className="font-semibold uppercase tracking-[0.18em]">Gallery</span>}
+        title="Along the trail"
+        lead="Trails, mountains, villages, monasteries and festivals of Mustang and the Annapurna foothills."
       />
-      <Section>
-        <Notice title="Coming in a later step">
-          The photo grid and lightbox are built in a later step.
-        </Notice>
-      </Section>
+      <section aria-label="Photos" className="py-12 sm:py-16">
+        <Container>
+          <GalleryBrowser images={images} categories={galleryCategories} />
+          <p className="mt-8 text-sm text-ink-600">
+            Photos by independent photographers on Unsplash, shown until Karma&apos;s own photos are
+            added. Open a photo to see its credit.
+          </p>
+        </Container>
+      </section>
+      <EnquiryCta image={photos.upperMustangValley} />
     </>
   );
 }
