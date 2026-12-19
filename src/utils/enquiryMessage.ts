@@ -25,7 +25,7 @@ export function enquirySummary(input: InquiryInput, treks: TrekName[]): [string,
 function messageBody(input: InquiryInput, treks: TrekName[]): string {
   const lines = enquirySummary(input, treks).map(([label, value]) => `${label}: ${value}`);
   return [
-    `Namaste ${siteConfig.name},`,
+    `Namaste ${siteConfig.contact.name},`,
     "",
     "I'd like to enquire about a trek.",
     "",

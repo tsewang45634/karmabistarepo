@@ -87,7 +87,7 @@ export async function Footer() {
 
       <div className="border-t border-sand-50/10">
         <Container className="flex flex-col gap-2 py-6 text-xs text-sand-100/65 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {siteConfig.name}. All rights reserved.</p>
+          <p>© {siteConfig.legalName}. All rights reserved.</p>
           <p>
             Guiding since {guide.guidingSince} · {siteConfig.location}
           </p>

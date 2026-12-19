@@ -1,17 +1,24 @@
 /**
- * Site-wide settings, from Karma's guide submission (2026-12-18).
+ * Site-wide settings. Business name chosen 2026-12-19; guide details from
+ * Karma's guide submission (2026-12-18).
  * Edit here to change the name, description or contact details everywhere.
  */
 export const siteConfig = {
-  name: "Karma",
-  brandLine: "Mustang Trekking Guide",
+  /** Short brand name: logo, page titles. */
+  name: "Himalayan Lion",
+  /** Second line of the logo. */
+  brandLine: "Tours & Trekking",
+  /** Full registered company name: footer and legal text. */
+  legalName: "Himalayan Lion Tours & Trekking Pvt. Ltd.",
   description:
-    "Trekking guide from Mustang, guiding travellers since 2019. Private and small-group treks in Upper and Lower Mustang and the Annapurna region.",
+    "Himalayan Lion Tours & Trekking: private and small-group treks in Upper and Lower Mustang and the Annapurna region, led by Karma, a guide from Mustang guiding travellers since 2019.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   location: "Kathmandu, Nepal",
   // Public contact details, approved for display. The phone and emergency contact
   // from the guide submission stay private and do not belong here.
   contact: {
+    /** Who enquiries are addressed to ("Namaste Karma"). */
+    name: "Karma",
     email: "karma.d.bista500@gmail.com",
     /** International format, digits only, used for wa.me links. */
     whatsapp: "9779843804385",

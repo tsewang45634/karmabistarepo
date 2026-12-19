@@ -6,13 +6,13 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | ${siteConfig.brandLine}`,
+    default: `${siteConfig.name} ${siteConfig.brandLine} | Mustang treks with ${siteConfig.contact.name}`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   openGraph: {
     type: "website",
-    siteName: siteConfig.name,
+    siteName: `${siteConfig.name} ${siteConfig.brandLine}`,
     locale: "en",
   },
 };

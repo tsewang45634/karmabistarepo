@@ -9,7 +9,7 @@ export function Logo({ onDark = false, className }: { onDark?: boolean; classNam
     <Link
       href="/"
       className={cn("group inline-flex items-center gap-3", className)}
-      aria-label={`${siteConfig.name}, ${siteConfig.brandLine}: home`}
+      aria-label={`${siteConfig.name} ${siteConfig.brandLine}: home`}
     >
       <PeaksMark className={cn("h-6 w-8 shrink-0", onDark ? "text-white" : "text-forest-700")} />
       <span className="flex flex-col leading-none">
