@@ -1,4 +1,4 @@
-import { Notice } from "@/components/ui/Notice";
+import { Notice } from "./Notice";
 
 /**
  * Internal checklist of details Karma still has to supply. Shown only while

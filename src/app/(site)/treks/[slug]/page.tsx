@@ -12,7 +12,7 @@ import { TrekItinerary } from "@/components/treks/TrekItinerary";
 import { TrekInclusions } from "@/components/treks/TrekInclusions";
 import { TrekPriceCard } from "@/components/treks/TrekPriceCard";
 import { TrekMobileBar } from "@/components/treks/TrekMobileBar";
-import { ContentToConfirm } from "@/components/treks/ContentToConfirm";
+import { ContentToConfirm } from "@/components/ui/ContentToConfirm";
 import { trekEnquiryHref } from "@/utils/enquiryMessage";
 
 export async function generateStaticParams() {

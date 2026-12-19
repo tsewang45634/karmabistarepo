@@ -1,27 +1,42 @@
 import type { Metadata } from "next";
-import { PageHeader } from "@/components/ui/PageHeader";
-import { Notice } from "@/components/ui/Notice";
-import { Section } from "@/components/ui/Section";
+import { photos } from "@/data/photos";
+import { getGuideProfile } from "@/services/guideService";
+import { getTreks } from "@/services/trekService";
+import { PhotoHeader } from "@/components/ui/PhotoHeader";
+import { AboutIntro } from "@/components/about/AboutIntro";
+import { RegionsGuided } from "@/components/about/RegionsGuided";
+import { ServicesByCategory } from "@/components/about/ServicesByCategory";
+import { SafetyPreparation } from "@/components/about/SafetyPreparation";
+import { EnquiryCta } from "@/components/home/EnquiryCta";
 
 export const metadata: Metadata = {
-  title: "About the Guide",
+  title: "About Karma",
   description:
-    "Experience, languages, regions covered and safety approach of your Himalayan trekking guide.",
+    "Meet Karma, a trekking guide born in Mustang and guiding travellers since 2019: languages, regions, services and how every trek is kept safe.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const [guide, treks] = await Promise.all([getGuideProfile(), getTreks()]);
+
   return (
     <>
-      <PageHeader
-        eyebrow="About"
-        title="Meet your guide"
-        description="Biography, experience, languages, regions covered and how every trek is kept safe."
+      <PhotoHeader
+        size="md"
+        image={photos.mustangTrekkers}
+        above={<span className="font-semibold uppercase tracking-[0.18em]">About</span>}
+        title={`Meet ${guide.name}`}
+        subtitle={guide.headline}
+        lead={guide.shortBio}
       />
-      <Section>
-        <Notice title="Coming in a later step">
-          This page will be built once the homepage is approved.
-        </Notice>
-      </Section>
+      <AboutIntro guide={guide} />
+      <RegionsGuided
+        regions={guide.regionsCovered}
+        treks={treks}
+        treksCompleted={guide.treksCompleted}
+      />
+      <ServicesByCategory services={guide.services} />
+      <SafetyPreparation guide={guide} />
+      <EnquiryCta image={photos.upperMustangRidges} />
     </>
   );
 }

@@ -16,9 +16,13 @@ export interface RegionInfo {
   description: string;
 }
 
+export type ServiceCategory = "style" | "team" | "logistics" | "experiences";
+
 export interface GuideService {
   name: string;
   included: boolean;
+  /** Grouping on the About page. */
+  category: ServiceCategory;
 }
 
 /** Public guide profile. Private details (legal name, phone, emergency contact) never go here. */

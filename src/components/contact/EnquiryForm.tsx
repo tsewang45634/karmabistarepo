@@ -4,7 +4,7 @@ import { useRef, useState, type FormEvent } from "react";
 import type { InquiryFieldErrors, InquiryInput, Month, TrekSummary } from "@/types";
 import { submitInquiry } from "@/services/inquiryService";
 import { MAX_MESSAGE_LENGTH, MAX_TRAVELLERS, validateInquiry } from "@/utils/validateInquiry";
-import { monthNames } from "@/utils/format";
+import { formatMonthRanges, monthNames } from "@/utils/format";
 import { Button } from "@/components/ui/Button";
 import { FormField, Select, TextArea, TextInput } from "@/components/ui/form";
 import { ArrowRightIcon } from "@/components/ui/icons";
@@ -234,7 +234,7 @@ export function EnquiryForm({ treks, months, initial }: EnquiryFormProps) {
           <FormField
             id="enquiry-preferredMonth"
             label="Preferred month"
-            hint={`Karma guides in ${listMonths(months)}.`}
+            hint={`Karma guides in ${formatMonthRanges(months)}.`}
             error={errors.preferredMonth}
           >
             {(aria) => (
@@ -330,21 +330,4 @@ export function EnquiryForm({ treks, months, initial }: EnquiryFormProps) {
       </div>
     </form>
   );
-}
-
-/** ["Feb","Mar","Jun","Jul","Aug","Sep","Oct","Nov"] → "February, March and June–November" */
-function listMonths(months: Month[]): string {
-  const order = Object.keys(monthNames) as Month[];
-  const runs: Month[][] = [];
-  for (const month of [...months].sort((a, b) => order.indexOf(a) - order.indexOf(b))) {
-    const run = runs.at(-1);
-    if (run && order.indexOf(month) === order.indexOf(run.at(-1)!) + 1) run.push(month);
-    else runs.push([month]);
-  }
-  const parts = runs.map((run) =>
-    run.length > 2
-      ? `${monthNames[run[0]]}–${monthNames[run.at(-1)!]}`
-      : run.map((m) => monthNames[m]).join(", "),
-  );
-  return parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}` : parts[0];
 }

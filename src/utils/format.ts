@@ -84,3 +84,20 @@ const regionLabels: Record<Region, string> = {
 export function formatRegion(region: Region): string {
   return regionLabels[region];
 }
+
+/** ["Feb","Mar","Jun","Jul","Aug","Sep","Oct","Nov"] → "February, March and June–November" */
+export function formatMonthRanges(months: Month[]): string {
+  const order = Object.keys(monthNames) as Month[];
+  const runs: Month[][] = [];
+  for (const month of [...months].sort((a, b) => order.indexOf(a) - order.indexOf(b))) {
+    const run = runs.at(-1);
+    if (run && order.indexOf(month) === order.indexOf(run.at(-1)!) + 1) run.push(month);
+    else runs.push([month]);
+  }
+  const parts = runs.map((run) =>
+    run.length > 2
+      ? `${monthNames[run[0]]}–${monthNames[run.at(-1)!]}`
+      : run.map((m) => monthNames[m]).join(", "),
+  );
+  return parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}` : parts[0];
+}

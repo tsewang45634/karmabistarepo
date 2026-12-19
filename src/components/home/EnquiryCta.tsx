@@ -25,7 +25,7 @@ export function EnquiryCta({ image }: { image: ImageAsset }) {
   ];
 
   return (
-    <section aria-labelledby="cta-title" className="bg-white pb-20 sm:pb-28">
+    <section aria-labelledby="cta-title" className="pb-20 sm:pb-28">
       <Container>
         <div className="relative isolate overflow-hidden rounded-[2rem] bg-ink-950 px-6 py-20 text-center sm:px-12 sm:py-28">
           <Image
@@ -76,14 +76,14 @@ export function EnquiryCta({ image }: { image: ImageAsset }) {
                 </span>
               </>
             );
-            const cls = "flex items-center gap-4 rounded-3xl bg-sand-50 p-6 ring-1 ring-sand-200";
+            const cls = "flex items-center gap-4 rounded-3xl bg-white p-6 ring-1 ring-sand-200";
             return (
               <li key={c.label}>
                 {c.href ? (
                   <a
                     href={c.href}
                     {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    className={`${cls} transition-colors hover:bg-sand-100`}
+                    className={`${cls} transition-colors hover:bg-sand-50`}
                   >
                     {body}
                   </a>
