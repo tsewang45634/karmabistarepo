@@ -1,12 +1,6 @@
-import type { GuideService, ServiceCategory } from "@/types";
+import type { GuideService } from "@/types";
+import { serviceCategories as categories } from "@/data/guide";
 import { Container } from "@/components/ui/Container";
-
-const categories: { id: ServiceCategory; title: string }[] = [
-  { id: "style", title: "Ways to trek" },
-  { id: "team", title: "Your trekking team" },
-  { id: "logistics", title: "Arranged for you" },
-  { id: "experiences", title: "Along the way" },
-];
 
 /** Karma's services in four groups, on a dark band so the page changes pace. */
 export function ServicesByCategory({ services }: { services: GuideService[] }) {

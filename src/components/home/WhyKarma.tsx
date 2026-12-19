@@ -17,7 +17,7 @@ export function WhyKarma({ guide, image }: { guide: GuideProfile; image: ImageAs
   return (
     <section aria-labelledby="why-title" className="bg-white py-20 sm:py-28">
       <Container className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-sand-100 sm:aspect-[4/3] lg:aspect-[4/5]">
+        <div className="reveal relative aspect-[4/5] overflow-hidden rounded-3xl bg-sand-100 sm:aspect-[4/3] lg:aspect-[4/5]">
           <Image
             src={image.src}
             alt={image.alt}

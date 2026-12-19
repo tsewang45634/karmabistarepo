@@ -1,17 +1,18 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
-import type { ImageAsset } from "@/types";
+import type { RegionInfo } from "@/types";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon, HomeValleyIcon, SatelliteIcon, UsersIcon } from "@/components/ui/icons";
 
-type Highlight = { label: string; image: ImageAsset };
+type RegionCard = { region: RegionInfo; trekCount: number };
 
 type IntroProps = {
   statement: string;
   title: string;
   body: string;
-  highlights: Highlight[];
+  regions: RegionCard[];
 };
 
 const trustPoints: { icon: ReactNode; label: string }[] = [
@@ -20,8 +21,8 @@ const trustPoints: { icon: ReactNode; label: string }[] = [
   { icon: <SatelliteIcon className="size-5" />, label: "Satellite phone on trek" },
 ];
 
-/** Trust strip, a large statement, then a short pitch beside three photo cards. */
-export function Intro({ statement, title, body, highlights }: IntroProps) {
+/** Trust strip, a large statement, then a short pitch beside the regions Karma guides in. */
+export function Intro({ statement, title, body, regions }: IntroProps) {
   return (
     <section aria-labelledby="intro-title" className="bg-sand-50 pb-20 pt-10 sm:pb-28">
       <Container>
@@ -41,12 +42,12 @@ export function Intro({ statement, title, body, highlights }: IntroProps) {
           ))}
         </ul>
 
-        <p className="mt-16 text-center font-display text-[clamp(2.5rem,7vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-ink-950 sm:mt-20">
+        <p className="reveal mt-16 text-center font-display text-[clamp(2.5rem,7vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.045em] text-ink-950 sm:mt-20">
           {statement}
         </p>
         <Ornament />
 
-        <div className="mt-16 grid gap-10 lg:mt-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2.2fr)] lg:items-center lg:gap-8">
+        <div className="reveal mt-16 grid gap-10 lg:mt-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)] lg:items-start lg:gap-8">
           <div>
             <h2
               id="intro-title"
@@ -61,26 +62,33 @@ export function Intro({ statement, title, body, highlights }: IntroProps) {
             </ButtonLink>
           </div>
 
-          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            {highlights.map((item) => (
-              <li
-                key={item.label}
-                className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-sand-100 sm:aspect-[3/4]"
-              >
-                <Image
-                  src={item.image.src}
-                  alt={item.image.alt}
-                  fill
-                  sizes="(min-width: 1024px) 270px, (min-width: 640px) 33vw, 100vw"
-                  className="object-cover"
-                />
-                <div
-                  aria-hidden
-                  className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent"
-                />
-                <p className="absolute bottom-5 left-5 font-display text-lg font-semibold tracking-[-0.01em] text-white">
-                  {item.label}
-                </p>
+          <ul className="grid gap-5 sm:grid-cols-2">
+            {regions.map(({ region, trekCount }) => (
+              <li key={region.region}>
+                <Link
+                  href={`/treks#${region.region}`}
+                  className="group block rounded-3xl focus-visible:outline-offset-4"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-sand-100">
+                    <Image
+                      src={region.image.src}
+                      alt={region.image.alt}
+                      fill
+                      sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-700 ease-gentle group-hover:scale-[1.03] motion-reduce:transition-none"
+                    />
+                    <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink-950 backdrop-blur">
+                      {trekCount} {trekCount === 1 ? "trek" : "treks"}
+                    </span>
+                  </div>
+                  <h3 className="mt-5 flex items-center justify-between font-display text-2xl font-semibold tracking-[-0.025em]">
+                    {region.name}
+                    <ArrowRightIcon className="size-5 text-forest-700 transition-transform group-hover:translate-x-1" />
+                  </h3>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-600">
+                    {region.description}
+                  </p>
+                </Link>
               </li>
             ))}
           </ul>

@@ -33,7 +33,7 @@ export function GalleryPreview({ images }: { images: ImageAsset[] }) {
           </Link>
         </div>
 
-        <ul className="mt-10 grid gap-3 sm:grid-cols-4">
+        <ul className="reveal mt-10 grid gap-3 sm:grid-cols-4">
           {images.slice(0, 4).map((image, i) => (
             <li
               key={image.src}

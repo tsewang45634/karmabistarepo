@@ -27,7 +27,7 @@ export function EnquiryCta({ image }: { image: ImageAsset }) {
   return (
     <section aria-labelledby="cta-title" className="pb-20 sm:pb-28">
       <Container>
-        <div className="relative isolate overflow-hidden rounded-[2rem] bg-ink-950 px-6 py-20 text-center sm:px-12 sm:py-28">
+        <div className="reveal relative isolate overflow-hidden rounded-[2rem] bg-ink-950 px-6 py-20 text-center sm:px-12 sm:py-28">
           <Image
             src={image.src}
             alt=""

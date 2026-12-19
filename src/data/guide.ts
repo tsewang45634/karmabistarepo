@@ -1,4 +1,12 @@
-import type { GuideProfile } from "@/types";
+import type { GuideProfile, ServiceCategory } from "@/types";
+
+/** Service groups, in display order (About page and homepage). */
+export const serviceCategories: { id: ServiceCategory; title: string }[] = [
+  { id: "style", title: "Ways to trek" },
+  { id: "team", title: "Your trekking team" },
+  { id: "logistics", title: "Arranged for you" },
+  { id: "experiences", title: "Along the way" },
+];
 
 /**
  * Guide profile, from Karma's guide submission (updated 2026-12-18).

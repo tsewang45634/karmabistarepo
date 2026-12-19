@@ -33,7 +33,7 @@ export function FeaturedTreks({ treks }: { treks: TrekSummary[] }) {
 
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {treks.map((trek) => (
-            <li key={trek.id} className="flex">
+            <li key={trek.id} className="reveal flex">
               <TrekCard trek={trek} className="w-full" />
             </li>
           ))}

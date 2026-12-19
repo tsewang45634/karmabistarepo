@@ -1,8 +1,10 @@
+import Link from "next/link";
 import type { GuideService } from "@/types";
+import { serviceCategories } from "@/data/guide";
 import { Container } from "@/components/ui/Container";
-import { CheckIcon } from "@/components/ui/icons";
+import { ArrowRightIcon } from "@/components/ui/icons";
 
-/** Everything Karma can arrange, as a compact checklist. */
+/** A short summary of what Karma arranges, in four groups; the About page has the detail. */
 export function ServicesOverview({ services }: { services: GuideService[] }) {
   const offered = services.filter((s) => s.included);
 
@@ -20,21 +22,31 @@ export function ServicesOverview({ services }: { services: GuideService[] }) {
             From the airport to the trailhead and back: permits, porters, stays and transport, so
             you can focus on the walk.
           </p>
+          <Link
+            href="/about#services-title"
+            className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-forest-700 hover:text-forest-900"
+          >
+            All {offered.length} services
+            <ArrowRightIcon className="size-4" />
+          </Link>
         </div>
 
-        <ul className="grid gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
-          {offered.map((service) => (
-            <li
-              key={service.name}
-              className="flex items-center gap-3 border-b border-sand-200 py-3.5 text-[0.9375rem] text-ink-800"
-            >
-              <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-forest-100 text-forest-700">
-                <CheckIcon className="size-3.5" strokeWidth={2.25} />
-              </span>
-              {service.name}
-            </li>
-          ))}
-        </ul>
+        <dl className="reveal grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          {serviceCategories.map((category) => {
+            const items = offered.filter((s) => s.category === category.id);
+            if (items.length === 0) return null;
+            return (
+              <div key={category.id} className="border-t-2 border-forest-900/80 pt-4">
+                <dt className="font-display text-xl font-semibold tracking-[-0.02em] text-ink-950">
+                  {category.title}
+                </dt>
+                <dd className="mt-2 leading-relaxed text-ink-600">
+                  {items.map((s) => s.name).join(" · ")}
+                </dd>
+              </div>
+            );
+          })}
+        </dl>
       </Container>
     </section>
   );

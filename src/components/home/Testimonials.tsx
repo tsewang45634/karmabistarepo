@@ -1,10 +1,13 @@
+import type { Testimonial } from "@/types";
 import { Container } from "@/components/ui/Container";
 
 /**
- * PLACEHOLDER: no traveller reviews have been supplied yet. The cards are
- * visibly marked as placeholders and contain no invented quotes.
+ * Traveller reviews. Only rendered when real reviews exist (see data/testimonials.ts);
+ * the homepage leaves this section out while there are none.
  */
-export function Testimonials() {
+export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) {
+  if (testimonials.length === 0) return null;
+
   return (
     <section aria-labelledby="reviews-title" className="bg-sand-50 py-20 sm:py-28">
       <Container>
@@ -15,23 +18,21 @@ export function Testimonials() {
           What travellers say
         </h2>
 
-        <ul className="mt-10 grid gap-5 md:grid-cols-3">
-          {[1, 2, 3].map((n) => (
-            <li
-              key={n}
-              className="flex flex-col rounded-3xl border border-dashed border-sand-300 bg-white/60 p-7"
-            >
-              <span className="w-fit rounded-full bg-sand-100 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-earth-700">
-                Placeholder
-              </span>
-              <div aria-hidden className="mt-6 space-y-2.5">
-                <div className="h-3 w-full rounded-full bg-sand-200" />
-                <div className="h-3 w-11/12 rounded-full bg-sand-200" />
-                <div className="h-3 w-4/5 rounded-full bg-sand-200" />
-              </div>
-              <p className="mt-6 text-sm text-ink-600">
-                A review from one of Karma&apos;s travellers will appear here.
-              </p>
+        <ul className="reveal mt-10 grid gap-5 md:grid-cols-3">
+          {testimonials.map((t) => (
+            <li key={t.id}>
+              <figure className="flex h-full flex-col rounded-3xl bg-white p-7 ring-1 ring-sand-200">
+                <blockquote className="flex-1 text-lg leading-relaxed text-ink-800">
+                  <p>&ldquo;{t.quote}&rdquo;</p>
+                </blockquote>
+                <figcaption className="mt-6 text-sm">
+                  <span className="font-semibold text-ink-950">{t.author}</span>
+                  <span className="text-ink-600">
+                    {" "}
+                    · {t.country} · {t.trekName}
+                  </span>
+                </figcaption>
+              </figure>
             </li>
           ))}
         </ul>

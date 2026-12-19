@@ -14,6 +14,7 @@ export interface RegionInfo {
   region: Region;
   name: string;
   description: string;
+  image: ImageAsset;
 }
 
 export type ServiceCategory = "style" | "team" | "logistics" | "experiences";
