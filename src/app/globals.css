@@ -1,1 +1,103 @@
 @import "tailwindcss";
+
+/*
+ * Design tokens
+ * -------------
+ * Clean, near-white pages with near-black headings; forest green for actions and accents.
+ * Colour pairs used for text meet WCAG AA contrast:
+ *   ink-950 / ink-800 / ink-600 on white, sand-50 or sand-100 → headings and body text
+ *   earth-700 on sand-50 / sand-100                           → small accent text
+ *   white / sand-50 on forest-900 or on photos with a scrim   → text on dark areas
+ * earth-600 is for decorative use only (icons, rules), not small text.
+ */
+@theme {
+  --color-forest-950: #14261e;
+  --color-forest-900: #1f3a2e;
+  --color-forest-800: #274837;
+  --color-forest-700: #2f5642;
+  --color-forest-600: #3e6e55;
+  --color-forest-100: #e3ebe5;
+
+  /* Warm off-whites and light greys (page, panels, borders). */
+  --color-sand-50: #f6f6f3;
+  --color-sand-100: #eeede8;
+  --color-sand-200: #e2e0d9;
+  --color-sand-300: #cfccc2;
+
+  --color-earth-600: #9a6b3f;
+  --color-earth-700: #7e5632;
+
+  --color-ink-950: #121513;
+  --color-ink-900: #1e2220;
+  --color-ink-800: #2a2e2c;
+  --color-ink-600: #545a56;
+
+  --container-site: 75rem; /* 1200px content width */
+
+  --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Fonts come from next/font as CSS variables, so they are mapped inline. */
+@theme inline {
+  --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem; /* keeps anchored headings clear of the sticky header */
+  }
+
+  body {
+    @apply bg-sand-50 font-sans text-ink-800 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink-950;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-forest-700 text-sand-50;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-forest-700;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
