@@ -1,4 +1,19 @@
-import type { Currency, Difficulty, Season, TrekDuration } from "@/types";
+import type { Currency, Difficulty, Month, Season, TrekDuration } from "@/types";
+
+export const monthNames: Record<Month, string> = {
+  Jan: "January",
+  Feb: "February",
+  Mar: "March",
+  Apr: "April",
+  May: "May",
+  Jun: "June",
+  Jul: "July",
+  Aug: "August",
+  Sep: "September",
+  Oct: "October",
+  Nov: "November",
+  Dec: "December",
+};
 
 const metres = new Intl.NumberFormat("en-US");
 

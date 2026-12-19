@@ -1,21 +1,7 @@
 import type { Month, TrekSummary } from "@/types";
 import { ArrowRightIcon, ChevronDownIcon } from "@/components/ui/icons";
 import { cn } from "@/utils/cn";
-
-const monthNames: Record<Month, string> = {
-  Jan: "January",
-  Feb: "February",
-  Mar: "March",
-  Apr: "April",
-  May: "May",
-  Jun: "June",
-  Jul: "July",
-  Aug: "August",
-  Sep: "September",
-  Oct: "October",
-  Nov: "November",
-  Dec: "December",
-};
+import { monthNames } from "@/utils/format";
 
 type QuickEnquiryBarProps = {
   treks: Pick<TrekSummary, "slug" | "name">[];
