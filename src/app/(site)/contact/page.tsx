@@ -4,7 +4,8 @@ import { contactLinks, siteConfig } from "@/config/site";
 import { getGuideProfile } from "@/services/guideService";
 import { getTreks } from "@/services/trekService";
 import { Container } from "@/components/ui/Container";
-import { PageHeader } from "@/components/ui/PageHeader";
+import { PhotoHeader } from "@/components/ui/PhotoHeader";
+import { photos } from "@/data/photos";
 import { MailIcon, MapPinIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
 import { PrefilledEnquiryForm } from "@/components/contact/PrefilledEnquiryForm";
@@ -22,10 +23,12 @@ export default async function ContactPage() {
 
   return (
     <>
-      <PageHeader
-        eyebrow="Contact"
+      <PhotoHeader
+        size="sm"
+        image={photos.upperMustangVillage}
+        above={<span className="font-semibold uppercase tracking-[0.18em]">Contact</span>}
         title="Plan your trek"
-        description="Tell Karma your dates, group size and the trek you have in mind, and get a personal reply with a suggested itinerary."
+        lead="Tell Karma your dates, group size and the trek you have in mind, and get a personal reply with a suggested itinerary."
       />
 
       <Container className="grid gap-10 py-14 sm:py-20 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14">

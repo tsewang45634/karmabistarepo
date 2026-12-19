@@ -13,8 +13,8 @@ type PhotoHeaderProps = {
   subtitle?: string;
   /** One or two sentences of introduction. */
   lead?: string;
-  /** "lg" for trek pages, "md" for section pages such as Treks or Gallery. */
-  size?: "md" | "lg";
+  /** "lg" for trek pages, "md" for section pages such as Treks or Gallery, "sm" for Contact. */
+  size?: "sm" | "md" | "lg";
   children?: ReactNode;
 };
 
@@ -33,9 +33,11 @@ export function PhotoHeader({
       aria-labelledby="page-title"
       className={cn(
         "relative isolate flex items-end overflow-hidden bg-ink-950",
-        size === "lg"
-          ? "min-h-[30rem] md:min-h-[min(72svh,44rem)]"
-          : "min-h-[24rem] md:min-h-[min(56svh,34rem)]",
+        {
+          lg: "min-h-[30rem] md:min-h-[min(72svh,44rem)]",
+          md: "min-h-[24rem] md:min-h-[min(56svh,34rem)]",
+          sm: "min-h-[20rem] md:min-h-[24rem]",
+        }[size],
       )}
     >
       <Image
@@ -49,7 +51,7 @@ export function PhotoHeader({
       />
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.25),rgb(0_0_0/0.05)_35%,rgb(0_0_0/0.65))]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(0_0_0/0.3),rgb(0_0_0/0.15)_35%,rgb(0_0_0/0.72))]"
       />
 
       <Container className="pb-12 pt-24 sm:pb-16">
@@ -59,9 +61,11 @@ export function PhotoHeader({
           className={cn(
             "max-w-4xl font-display font-semibold leading-[0.95] tracking-[-0.045em] text-white",
             above != null && "mt-4",
-            size === "lg"
-              ? "text-[clamp(2.75rem,7vw,5.75rem)]"
-              : "text-[clamp(2.5rem,6vw,4.75rem)]",
+            {
+              lg: "text-[clamp(2.75rem,7vw,5.75rem)]",
+              md: "text-[clamp(2.5rem,6vw,4.75rem)]",
+              sm: "text-[clamp(2.25rem,5vw,4rem)]",
+            }[size],
           )}
         >
           {title}
@@ -73,7 +77,12 @@ export function PhotoHeader({
         {image.credit && (
           <p className="mt-8 text-xs text-white/60 sm:absolute sm:bottom-4 sm:right-8 sm:mt-0">
             Photo:{" "}
-            <a href={image.creditUrl} className="underline-offset-2 hover:underline">
+            <a
+              href={image.creditUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline-offset-2 hover:underline"
+            >
               {image.credit}
             </a>
           </p>
