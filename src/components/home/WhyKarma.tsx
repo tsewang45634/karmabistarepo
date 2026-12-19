@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { formatAltitude } from "@/utils/format";
 
-/** "Why travel with Karma": short bio, key facts, and his experience. */
+/** "Why travel with Karma": short bio, key facts and experience. */
 export function WhyKarma({ guide, image }: { guide: GuideProfile; image: ImageAsset }) {
   const facts = [
     { value: String(guide.guidingSince), label: "Guiding travellers since" },

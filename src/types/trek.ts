@@ -99,6 +99,7 @@ export type TrekSummary = Pick<
   | "activities"
   | "maxAltitudeM"
   | "difficulty"
+  | "bestSeasons"
   | "image"
   | "pricing"
   | "featured"

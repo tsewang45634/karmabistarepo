@@ -9,6 +9,13 @@ export interface RegionCovered {
   routes: string[];
 }
 
+/** A trekking region, as introduced on the Treks page. */
+export interface RegionInfo {
+  region: Region;
+  name: string;
+  description: string;
+}
+
 export interface GuideService {
   name: string;
   included: boolean;

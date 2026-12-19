@@ -67,6 +67,11 @@ export function formatSeason(season: Season): string {
   return seasonLabels[season];
 }
 
+/** "autumn" → "Autumn", for tight spaces such as cards. */
+export function formatSeasonShort(season: Season): string {
+  return season.charAt(0).toUpperCase() + season.slice(1);
+}
+
 const regionLabels: Record<Region, string> = {
   everest: "Everest",
   annapurna: "Annapurna",

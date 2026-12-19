@@ -2,16 +2,32 @@ import Image from "next/image";
 import Link from "next/link";
 import type { TrekSummary } from "@/types";
 import { ArrowRightIcon, CalendarIcon, MountainIcon } from "@/components/ui/icons";
-import { formatAltitude, formatDifficulty, formatDuration, formatPrice } from "@/utils/format";
+import {
+  formatAltitude,
+  formatDifficulty,
+  formatDuration,
+  formatPrice,
+  formatSeasonShort,
+} from "@/utils/format";
 import { cn } from "@/utils/cn";
 
 /**
  * Trek package card: name and destination on top, photo with duration and
  * activities, then price and a "View details" link. Missing details show as
- * "on request" rather than being guessed.
+ * "on request" rather than being guessed. `showSummary` adds the short
+ * description, for pages where travellers are comparing treks.
  */
-export function TrekCard({ trek, className }: { trek: TrekSummary; className?: string }) {
+export function TrekCard({
+  trek,
+  className,
+  showSummary = false,
+}: {
+  trek: TrekSummary;
+  className?: string;
+  showSummary?: boolean;
+}) {
   const facts = [
+    trek.bestSeasons.length > 0 && trek.bestSeasons.map(formatSeasonShort).join(", "),
     trek.maxAltitudeM && `Max ${formatAltitude(trek.maxAltitudeM)}`,
     trek.difficulty && formatDifficulty(trek.difficulty),
   ].filter(Boolean);
@@ -44,7 +60,7 @@ export function TrekCard({ trek, className }: { trek: TrekSummary; className?: s
               trek.hasItinerary ? "bg-forest-600" : "bg-earth-600",
             )}
           />
-          {trek.hasItinerary ? "Full itinerary" : "Itinerary on request"}
+          {trek.hasItinerary ? "Day-by-day plan" : "Itinerary on request"}
         </span>
       </div>
 
@@ -71,6 +87,13 @@ export function TrekCard({ trek, className }: { trek: TrekSummary; className?: s
           </li>
         </ul>
       </div>
+
+      {showSummary && (
+        // Fixed three-line height keeps the price rows aligned across a row of cards.
+        <p className="line-clamp-3 min-h-[4.5rem] px-2 pt-4 text-sm leading-6 text-ink-800">
+          {trek.summary}
+        </p>
+      )}
 
       <div className="flex min-h-[4.25rem] items-end justify-between gap-4 px-2 pb-1 pt-4">
         <div className="text-sm">

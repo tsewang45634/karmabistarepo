@@ -1,5 +1,6 @@
+import { regions } from "@/data/regions";
 import { treks } from "@/data/treks";
-import type { Trek, TrekSummary } from "@/types";
+import type { RegionInfo, Trek, TrekSummary } from "@/types";
 
 /**
  * Trek data access.
@@ -21,6 +22,7 @@ function toSummary(trek: Trek): TrekSummary {
     activities: trek.activities,
     maxAltitudeM: trek.maxAltitudeM,
     difficulty: trek.difficulty,
+    bestSeasons: trek.bestSeasons,
     image: trek.image,
     pricing: trek.pricing,
     featured: trek.featured,
@@ -43,4 +45,14 @@ export async function getTrekBySlug(slug: string): Promise<Trek | null> {
 
 export async function getTrekSlugs(): Promise<string[]> {
   return treks.map((t) => t.slug);
+}
+
+/** Treks grouped by region, in the order regions are listed. Regions with no treks are left out. */
+export async function getTreksByRegion(): Promise<{ region: RegionInfo; treks: TrekSummary[] }[]> {
+  return regions
+    .map((region) => ({
+      region,
+      treks: treks.filter((t) => t.region === region.region).map(toSummary),
+    }))
+    .filter((group) => group.treks.length > 0);
 }

@@ -4,7 +4,7 @@ import { photos } from "./photos";
 /**
  * Trek packages. Only read through `src/services`.
  *
- * From Karma's guide submission (2026-12-18). Upper and Lower Mustang are his
+ * From Karma's guide submission (2026-12-18). Upper and Lower Mustang are Karma's
  * headline treks but only their durations were supplied, so everything else is
  * left out and listed in `pendingDetails` rather than invented.
  */
