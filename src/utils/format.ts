@@ -1,4 +1,4 @@
-import type { Currency, Difficulty, Month, Season, TrekDuration } from "@/types";
+import type { Currency, Difficulty, Month, Region, Season, TrekDuration } from "@/types";
 
 export const monthNames: Record<Month, string> = {
   Jan: "January",
@@ -65,4 +65,17 @@ const seasonLabels: Record<Season, string> = {
 
 export function formatSeason(season: Season): string {
   return seasonLabels[season];
+}
+
+const regionLabels: Record<Region, string> = {
+  everest: "Everest",
+  annapurna: "Annapurna",
+  langtang: "Langtang",
+  manaslu: "Manaslu",
+  mustang: "Mustang",
+  other: "Nepal",
+};
+
+export function formatRegion(region: Region): string {
+  return regionLabels[region];
 }

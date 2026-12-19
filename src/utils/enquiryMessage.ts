@@ -44,3 +44,8 @@ export function emailEnquiryLink(input: InquiryInput, treks: TrekName[]): string
   const subject = trek ? `Trek enquiry: ${trek}` : "Trek enquiry";
   return `${contactLinks.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(messageBody(input, treks))}`;
 }
+
+/** Contact page link that pre-selects a trek in the enquiry form. */
+export function trekEnquiryHref(slug: string): string {
+  return `/contact?trek=${encodeURIComponent(slug)}`;
+}
